@@ -116,7 +116,7 @@ def normalize_payload(raw: dict[str, Any]) -> tuple[dict[str, Any], str | None]:
         bundle_id = None
 
     artist_name = sanitize_text(raw.get("artist_name"), 120)
-    if artist_name == "未知开发者":
+    if artist_name and artist_name.lower() in {"未知开发者", "local-download-records", "user", "unknown"}:
         artist_name = None
 
     raw_countries = raw.get("countries")
