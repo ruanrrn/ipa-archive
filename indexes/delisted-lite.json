@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "count": 3,
-  "generated_at": "2026-12-15T14:20:58Z",
+  "count": 4,
+  "generated_at": "2026-12-15T14:21:20Z",
   "apps": [
     {
       "id": "1210562295",
@@ -20,6 +20,15 @@
       "icon_asset": "assets/icons/12/1282297037.png",
       "latest_version": "1.2.4",
       "updated_at": "2026-12-15T14:11:52.969757+00:00"
+    },
+    {
+      "id": "1521205149",
+      "name": "香色闺阁",
+      "bundle_id": "com.appbox.StandarReader",
+      "artist_name": "peng wan",
+      "icon_asset": "assets/icons/15/1521205149.png",
+      "latest_version": "2.56.1",
+      "updated_at": "2026-12-15T14:15:23.734229+00:00"
     },
     {
       "id": "1561787704",
