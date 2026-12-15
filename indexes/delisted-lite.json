@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
-  "count": 4,
-  "generated_at": "2026-12-15T14:21:20Z",
+  "count": 5,
+  "generated_at": "2026-12-15T14:49:59Z",
   "apps": [
+    {
+      "id": "1137819437",
+      "name": "爱阅书香",
+      "bundle_id": "one.icc.iFreeTime",
+      "artist_name": "婵婵 黄",
+      "icon_asset": "assets/icons/11/1137819437.png",
+      "latest_version": "6.8.5",
+      "updated_at": "2026-12-15T14:48:42.058863+00:00"
+    },
     {
       "id": "1210562295",
       "name": "Thor",
