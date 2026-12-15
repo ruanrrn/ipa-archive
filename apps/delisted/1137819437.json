@@ -1,0 +1,351 @@
+{
+  "id": "1137819437",
+  "name": "爱阅书香",
+  "bundle_id": "one.icc.iFreeTime",
+  "artist_name": "婵婵 黄",
+  "icon_asset": "assets/icons/11/1137819437.png",
+  "delisted": true,
+  "notes": [],
+  "countries": [
+    "CN"
+  ],
+  "versions": [
+    {
+      "version_id": "845613405",
+      "version": "6.8.5",
+      "released_at": null,
+      "size_bytes": 22418479,
+      "description": "由本地下载记录聚合",
+      "source": "local"
+    },
+    {
+      "version_id": "844741282",
+      "version": "6.8.4",
+      "released_at": "2021-11-02 02:11:21",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844259488",
+      "version": "6.8.3",
+      "released_at": "2021-10-16 20:24:42",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843722893",
+      "version": "6.8.2",
+      "released_at": "2021-09-09 04:14:36",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843389540",
+      "version": "6.8.1",
+      "released_at": "2021-08-15 17:43:48",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842331070",
+      "version": "6.8.0",
+      "released_at": "2021-07-19 14:24:32",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842046719",
+      "version": "6.7.0",
+      "released_at": "2021-05-17 13:35:28",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "839311856",
+      "version": "6.6.3",
+      "released_at": "2020-12-11 22:21:42",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "838262455",
+      "version": "6.6.2",
+      "released_at": "2020-11-04 19:09:13",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "837001235",
+      "version": "6.6.1",
+      "released_at": "2020-08-08 01:47:35",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "836287408",
+      "version": "6.6.0",
+      "released_at": "2020-07-19 23:31:30",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "835874112",
+      "version": "6.5.3",
+      "released_at": null,
+      "size_bytes": 34724795,
+      "description": "由本地下载记录聚合",
+      "source": "local"
+    },
+    {
+      "version_id": "835508715",
+      "version": "6.5.2",
+      "released_at": "2020-05-07 23:07:43",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "835408207",
+      "version": "6.5.1",
+      "released_at": "2020-04-07 22:25:47",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "834671957",
+      "version": "6.5.0",
+      "released_at": "2020-04-01 09:02:19",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "832678357",
+      "version": "6.4.0",
+      "released_at": "2019-12-29 04:16:06",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "828248044",
+      "version": "6.3.1",
+      "released_at": "2019-07-13 03:43:17",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "828248044",
+      "version": "6.3.0",
+      "released_at": "2019-06-24 19:40:41",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "830181737",
+      "version": "6.2.1",
+      "released_at": "2019-02-25 01:44:21",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "829932084",
+      "version": "6.2.0",
+      "released_at": "2019-01-29 00:22:14",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "829518561",
+      "version": "6.1.0",
+      "released_at": "2018-12-12 23:23:53",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "829055842",
+      "version": "6.0.0",
+      "released_at": "2018-11-21 21:13:55",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "828248044",
+      "version": "5.8.0",
+      "released_at": "2018-08-23 21:16:47",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "827741897",
+      "version": "5.7.0",
+      "released_at": "2018-07-10 04:34:25",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "827476662",
+      "version": "5.6.0",
+      "released_at": "2018-06-19 19:38:32",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "826905313",
+      "version": "5.5.0",
+      "released_at": "2018-05-10 21:48:50",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "826514563",
+      "version": "5.4.1",
+      "released_at": "2018-04-12 18:16:12",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "826465415",
+      "version": "5.4.0",
+      "released_at": "2018-03-28 23:21:04",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "826315962",
+      "version": "5.3.2",
+      "released_at": "2018-03-15 22:53:41",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "826175699",
+      "version": "5.3.1",
+      "released_at": "2018-03-04 17:29:31",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "826130934",
+      "version": "5.3.0",
+      "released_at": "2018-03-01 22:58:30",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "825699191",
+      "version": "5.2.1",
+      "released_at": "2018-01-23 00:34:04",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "825580931",
+      "version": "5.2.0",
+      "released_at": "2018-01-10 20:30:55",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "825303100",
+      "version": "5.1.1",
+      "released_at": "2017-12-15 15:45:07",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "825186393",
+      "version": "5.1",
+      "released_at": "2017-12-06 03:34:13",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "824711909",
+      "version": "5.0",
+      "released_at": "2017-11-23 06:01:34",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "824193711",
+      "version": "4.3.1",
+      "released_at": "2017-10-30 18:13:20",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "824116523",
+      "version": "4.3",
+      "released_at": "2017-10-24 07:13:45",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "823757955",
+      "version": "4.2",
+      "released_at": "2017-09-25 09:47:24",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "823684925",
+      "version": "4.1",
+      "released_at": "2017-09-18 09:38:24",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "823099521",
+      "version": "3.2",
+      "released_at": "2017-08-24 16:13:59",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "818832148",
+      "version": "2.0",
+      "released_at": "2018-03-14 13:11:07",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    }
+  ],
+  "updated_at": "2026-12-15T14:48:42.058863+00:00"
+}
