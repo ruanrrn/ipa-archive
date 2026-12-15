@@ -13,9 +13,9 @@ body:
     id: payload
     attributes:
       label: 应用元数据 JSON
-      description: 粘贴由 ipaTool 生成的脱敏 JSON（需用 ```json ... ``` 包裹，或直接粘贴纯 JSON 对象）
+      description: 由 ipaTool 自动预填的脱敏 JSON（也可手动粘贴 JSON 对象，提交后机器人自动校验并创建 PR）
+      render: json
       placeholder: |
-        ```json
         {
           "id": "1210562295",
           "name": "Thor",
@@ -30,7 +30,6 @@ body:
             }
           ]
         }
-        ```
     validations:
       required: true
 

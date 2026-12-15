@@ -94,7 +94,7 @@ def sanitize_text(value: Any, max_len: int) -> str | None:
     return cleaned[:max_len]
 
 
-def normalize_payload(raw: dict[str, Any]) -> tuple[dict[str, Any], str | None]:
+def normalize_payload(raw: dict[str, Any]) -> tuple[dict[str, Any], str | None, bool]:
     app_id = str(raw.get("id") or raw.get("app_id") or "").strip()
     if not APP_ID_RE.match(app_id):
         raise ContributionError(
@@ -192,6 +192,7 @@ def normalize_payload(raw: dict[str, Any]) -> tuple[dict[str, Any], str | None]:
         )
 
     icon_url = sanitize_text(raw.get("icon_url"), 500)
+    auto_enrich_versions = bool(raw.get("auto_enrich_versions"))
 
     detail: dict[str, Any] = {
         "id": app_id,
@@ -205,7 +206,83 @@ def normalize_payload(raw: dict[str, Any]) -> tuple[dict[str, Any], str | None]:
         "versions": versions,
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
-    return detail, icon_url
+    return detail, icon_url, auto_enrich_versions
+
+
+def _semver_key(version: str) -> tuple[int, ...]:
+    parts = [int(p) for p in re.findall(r"\d+", version or "")]
+    return tuple(parts) if parts else (0,)
+
+
+def _fetch_json(url: str, timeout: int = 12) -> Any:
+    req = urllib.request.Request(url, headers={"User-Agent": "ipa-archive-bot"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        if resp.status != 200:
+            return None
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+def enrich_external_versions(
+    app_id: str, countries: list[str], existing: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    region = (countries[0] if countries else "CN").upper()
+    sources = [
+        (
+            "timbrd",
+            f"https://api.timbrd.com/apple/app-version/index.php?id={urllib.parse.quote(app_id)}&country={urllib.parse.quote(region)}",
+        ),
+        (
+            "bilin",
+            f"https://apis.bilin.eu.org/history/{urllib.parse.quote(app_id)}?country={urllib.parse.quote(region)}",
+        ),
+    ]
+
+    merged = list(existing)
+    seen_versions: set[str] = {str(v.get("version") or "").strip() for v in merged}
+
+    for source_name, url in sources:
+        try:
+            data = _fetch_json(url)
+        except Exception:
+            continue
+        items = data if isinstance(data, list) else (data.get("data") if isinstance(data, dict) else None)
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            ver = sanitize_text(str(item.get("bundle_version") or item.get("version") or ""), 40)
+            if not ver or ver in seen_versions:
+                continue
+            ver_id_raw = str(item.get("external_identifier") or item.get("version_id") or "").strip()
+            ver_id = ver_id_raw if VERSION_ID_RE.match(ver_id_raw) else ""
+            released_at = sanitize_text(
+                item.get("created_at") or item.get("released_at"), 40
+            )
+            raw_size = item.get("size_bytes") if item.get("size_bytes") is not None else item.get("size")
+            size_bytes = (
+                raw_size
+                if (isinstance(raw_size, int) and not isinstance(raw_size, bool) and raw_size > 0)
+                else None
+            )
+            merged.append(
+                {
+                    "version_id": ver_id,
+                    "version": ver,
+                    "released_at": released_at,
+                    "size_bytes": size_bytes,
+                    "description": None,
+                    "source": source_name,
+                }
+            )
+            seen_versions.add(ver)
+            if len(merged) >= 200:
+                break
+        if len(merged) >= 200:
+            break
+
+    merged.sort(key=lambda item: _semver_key(str(item.get("version") or "")), reverse=True)
+    return merged[:200]
 
 
 def check_still_on_store(app_id: str, countries: list[str]) -> str | None:
@@ -312,7 +389,7 @@ def main() -> int:
 
     try:
         raw = extract_json_payload(issue_body)
-        detail, json_icon_url = normalize_payload(raw)
+        detail, json_icon_url, auto_enrich_versions = normalize_payload(raw)
         app_id = detail["id"]
 
         # 1. Duplicate check on main
@@ -331,6 +408,12 @@ def main() -> int:
                 "still_on_store",
                 f"应用 `{detail['name']}` (`{app_id}`) 在 **{found_region}** 区 App Store 仍可搜索到，暂不符合已下架归档条件。",
                 should_close=True,
+            )
+
+        # 2.5 Auto-enrich historical versions when client slimmed URL payload
+        if auto_enrich_versions:
+            detail["versions"] = enrich_external_versions(
+                app_id, detail["countries"], detail["versions"]
             )
 
         # 3. Optional icon fetch (JSON icon_url or dragged GitHub attachment image in Issue body)
