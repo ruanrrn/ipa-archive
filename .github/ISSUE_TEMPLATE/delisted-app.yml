@@ -1,0 +1,43 @@
+name: 贡献已下架应用归档
+description: 提交一个已从 App Store 下架的应用元数据，机器人将自动校验并生成 Pull Request
+title: "[Contribution] "
+labels: ["contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后，GitHub Actions 机器人会自动校验 JSON 格式、检查是否重复及是否已下架，校验通过后将自动为您创建 PR。
+        **请勿在内容中包含任何 Apple ID 邮箱、密码或 Token。**
+
+  - type: textarea
+    id: payload
+    attributes:
+      label: 应用元数据 JSON
+      description: 粘贴由 ipaTool 生成的脱敏 JSON（需用 ```json ... ``` 包裹，或直接粘贴纯 JSON 对象）
+      placeholder: |
+        ```json
+        {
+          "id": "1210562295",
+          "name": "Thor",
+          "bundle_id": "com.pixelcyber.dake.thor",
+          "artist_name": "PixelCyber",
+          "countries": ["CN"],
+          "notes": [],
+          "versions": [
+            {
+              "version": "1.4.5",
+              "version_id": "844789362"
+            }
+          ]
+        }
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: icon
+    attributes:
+      label: 应用图标（可选）
+      description: 可直接将 PNG/JPG 图标拖拽粘贴到此处，或在 JSON 中提供 `icon_url`，机器人将自动保存到 `assets/icons/`。
+    validations:
+      required: false

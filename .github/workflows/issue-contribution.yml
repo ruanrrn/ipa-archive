@@ -1,0 +1,125 @@
+name: Issue Contribution to PR
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+concurrency:
+  group: issue-contribution-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  process:
+    name: Validate Issue & Create PR
+    if: >-
+      github.event.issue.state == 'open' &&
+      !contains(github.event.issue.labels.*.name, 'pr-created') &&
+      (contains(github.event.issue.labels.*.name, 'contribution') ||
+       startsWith(github.event.issue.title, '[Contribution]'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install Pillow for icon conversion
+        run: python3 -m pip install --quiet Pillow || true
+
+      - name: Validate payload & generate archive files
+        id: validate
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_ROOT: ${{ github.workspace }}
+        run: python3 scripts/process_issue_contribution.py
+
+      - name: Comment validation error
+        if: steps.validate.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ERROR_MESSAGE: ${{ steps.validate.outputs.error_message }}
+          SHOULD_CLOSE: ${{ steps.validate.outputs.should_close }}
+        run: |
+          MSG="❌ **自动校验未通过**
+
+          ${ERROR_MESSAGE}
+
+          如果只是格式问题，您可以直接编辑本 Issue 正文，机器人会自动重新校验。"
+          gh issue comment "$ISSUE_NUMBER" --body "$MSG"
+          if [ "$SHOULD_CLOSE" = "true" ]; then
+            gh issue close "$ISSUE_NUMBER" --reason "not planned"
+          fi
+
+      - name: Check duplicate open PR
+        id: dup_pr
+        if: steps.validate.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_ID: ${{ steps.validate.outputs.app_id }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          EXISTING_URL=$(gh pr list --state open --limit 100 --json number,title,url \
+            --jq ".[] | select(.title | contains(\"(${APP_ID})\")) | .url" | head -1)
+          if [ -n "$EXISTING_URL" ]; then
+            echo "duplicate=true" >> "$GITHUB_OUTPUT"
+            gh issue comment "$ISSUE_NUMBER" --body "ℹ️ 应用 \`${APP_ID}\` 已有待审核的 PR：${EXISTING_URL}，无需重复提交，本 Issue 将自动关闭。"
+            gh issue close "$ISSUE_NUMBER" --reason "not planned"
+          else
+            echo "duplicate=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create branch, commit, and open PR
+        if: steps.validate.outputs.ok == 'true' && steps.dup_pr.outputs.duplicate != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_ID: ${{ steps.validate.outputs.app_id }}
+          APP_NAME: ${{ steps.validate.outputs.app_name }}
+          BUNDLE_ID: ${{ steps.validate.outputs.bundle_id }}
+          VERSION_COUNT: ${{ steps.validate.outputs.version_count }}
+          JSON_PATH: ${{ steps.validate.outputs.json_path }}
+          ICON_PATH: ${{ steps.validate.outputs.icon_path }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          BRANCH="contribute/${APP_ID}-issue-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "$BRANCH"
+          git add "$JSON_PATH"
+          if [ -n "$ICON_PATH" ] && [ -f "$ICON_PATH" ]; then
+            git add "$ICON_PATH"
+          fi
+          git commit -m "feat: add delisted app ${APP_NAME} (${APP_ID})" \
+            -m "Submitted by @${ISSUE_AUTHOR} via #${ISSUE_NUMBER}"
+          git push --force origin "$BRANCH"
+
+          PR_BODY="## Summary
+
+          - **App**: ${APP_NAME} (\`${APP_ID}\`)
+          - **Bundle ID**: \`${BUNDLE_ID}\`
+          - **Versions**: ${VERSION_COUNT}
+          - **Icon**: $([ -n "$ICON_PATH" ] && echo "\`${ICON_PATH}\`" || echo "未提供")
+          - **Contributor**: @${ISSUE_AUTHOR}
+          - **Source Issue**: Closes #${ISSUE_NUMBER}
+
+          ✅ 自动校验已通过：JSON Schema 合法、主分支无重复、无重复 PR、App Store 已确认下架。"
+
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "feat: add delisted app ${APP_NAME} (${APP_ID})" \
+            --body "$PR_BODY")
+
+          gh issue edit "$ISSUE_NUMBER" --add-label "contribution,pr-created" || true
+          gh issue comment "$ISSUE_NUMBER" --body "✅ **校验通过，已自动创建 PR**：${PR_URL}
+
+          感谢 @${ISSUE_AUTHOR} 的贡献！维护者审核合并后将自动更新社区下架索引并关闭本 Issue。"
