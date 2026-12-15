@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
-  "count": 1,
-  "generated_at": "2026-05-07T02:23:12Z",
+  "count": 2,
+  "generated_at": "2026-12-15T14:19:34Z",
   "apps": [
+    {
+      "id": "1282297037",
+      "name": "Shu File",
+      "bundle_id": "com.pixelcyber.shu",
+      "artist_name": "PixelCyber Network Technology Co., Ltd.",
+      "icon_asset": "assets/icons/12/1282297037.png",
+      "latest_version": "1.2.4",
+      "updated_at": "2026-12-15T14:11:52.969757+00:00"
+    },
     {
       "id": "1561787704",
       "name": "源阅读",
