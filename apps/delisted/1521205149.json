@@ -1,0 +1,383 @@
+{
+  "id": "1521205149",
+  "name": "香色闺阁",
+  "bundle_id": "com.appbox.StandarReader",
+  "artist_name": "peng wan",
+  "icon_asset": "assets/icons/15/1521205149.png",
+  "delisted": true,
+  "notes": [],
+  "countries": [
+    "CN"
+  ],
+  "versions": [
+    {
+      "version_id": "846781054",
+      "version": "2.56.1",
+      "released_at": null,
+      "size_bytes": 3564622,
+      "description": "由本地下载记录聚合",
+      "source": "local"
+    },
+    {
+      "version_id": "846671063",
+      "version": "2.56.0",
+      "released_at": "2022-01-18 22:48:21",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "846583790",
+      "version": "2.55.2",
+      "released_at": "2022-01-13 19:29:34",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "846572622",
+      "version": "2.55.1",
+      "released_at": "2022-01-13 05:35:40",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "846529245",
+      "version": "2.55.0",
+      "released_at": "2022-01-11 22:50:38",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "846425656",
+      "version": "2.53.3",
+      "released_at": "2022-01-07 00:03:46",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "846247008",
+      "version": "2.53.2",
+      "released_at": "2021-12-30 04:45:32",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "846105474",
+      "version": "2.53.1",
+      "released_at": "2021-12-21 20:53:16",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "845915489",
+      "version": "2.53.0",
+      "released_at": "2021-12-15 02:16:36",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "845782992",
+      "version": "2.52.9",
+      "released_at": "2021-12-07 17:27:58",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "845651745",
+      "version": "2.52.8",
+      "released_at": "2021-11-30 23:30:47",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "845564202",
+      "version": "2.52.7",
+      "released_at": "2021-11-26 08:46:45",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "845438304",
+      "version": "2.52.2",
+      "released_at": "2021-11-19 23:22:40",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "845223035",
+      "version": "2.52.1",
+      "released_at": "2021-11-18 11:26:06",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844757021",
+      "version": "2.51.0",
+      "released_at": "2021-10-28 00:34:42",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844671733",
+      "version": "2.50.0",
+      "released_at": "2021-10-15 09:25:58",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844392170",
+      "version": "2.43.0",
+      "released_at": "2021-10-05 18:49:59",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844355145",
+      "version": "2.42.0",
+      "released_at": "2021-09-29 01:00:08",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844263001",
+      "version": "2.41.0",
+      "released_at": "2021-09-24 00:25:01",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844224936",
+      "version": "2.40.0",
+      "released_at": "2021-09-21 23:51:55",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "844086284",
+      "version": "2.39.0",
+      "released_at": "2021-09-14 22:31:09",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843995769",
+      "version": "2.38.0",
+      "released_at": "2021-09-08 15:43:28",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843876496",
+      "version": "2.37.0",
+      "released_at": "2021-09-01 09:40:12",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843754224",
+      "version": "2.36.0",
+      "released_at": "2021-08-24 17:56:04",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843644590",
+      "version": "2.35.0",
+      "released_at": "2021-08-17 21:42:23",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843529745",
+      "version": "2.34.0",
+      "released_at": "2021-08-10 22:58:30",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843412671",
+      "version": "2.33.0",
+      "released_at": "2021-08-03 23:14:17",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843295317",
+      "version": "2.32.0",
+      "released_at": "2021-07-28 10:23:40",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843183629",
+      "version": "2.31.0",
+      "released_at": "2021-07-21 00:13:10",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "843077086",
+      "version": "2.30.0",
+      "released_at": "2021-07-14 17:05:54",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842980040",
+      "version": "2.29.0",
+      "released_at": "2021-07-07 05:57:58",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842900610",
+      "version": "2.28.0",
+      "released_at": "2021-07-02 06:17:24",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842861441",
+      "version": "2.27.0",
+      "released_at": "2021-06-29 22:16:21",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842696571",
+      "version": "2.26.0",
+      "released_at": "2021-06-22 19:32:23",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842648702",
+      "version": "2.25.0",
+      "released_at": "2021-06-15 10:16:32",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842475343",
+      "version": "2.24.0",
+      "released_at": "2021-06-09 04:49:31",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842448577",
+      "version": "2.23.0",
+      "released_at": "2021-06-02 02:29:13",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842370267",
+      "version": "2.22.0",
+      "released_at": "2021-05-28 04:38:18",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842254617",
+      "version": "2.21.0",
+      "released_at": "2021-05-20 00:54:47",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842154695",
+      "version": "2.20.0",
+      "released_at": "2021-05-11 17:05:41",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "842057449",
+      "version": "2.19.1",
+      "released_at": "2021-05-05 16:50:12",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "841947917",
+      "version": "2.18.1",
+      "released_at": "2021-04-29 04:28:24",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "841623596",
+      "version": "2.17.0",
+      "released_at": "2021-04-21 10:22:43",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "841278122",
+      "version": "2.16.0",
+      "released_at": "2021-04-16 14:33:59",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "841017627",
+      "version": "2.13.0",
+      "released_at": "2021-03-28 13:16:07",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    },
+    {
+      "version_id": "839715341",
+      "version": "2.7.0",
+      "released_at": "2020-12-27 12:08:31",
+      "size_bytes": null,
+      "description": null,
+      "source": "timbrd"
+    }
+  ],
+  "updated_at": "2026-12-15T14:15:23.734229+00:00"
+}
