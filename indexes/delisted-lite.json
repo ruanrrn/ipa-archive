@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
-  "count": 2,
-  "generated_at": "2026-12-15T14:19:34Z",
+  "count": 3,
+  "generated_at": "2026-12-15T14:20:58Z",
   "apps": [
+    {
+      "id": "1210562295",
+      "name": "Thor",
+      "bundle_id": "com.pixelcyber.dake.thor",
+      "artist_name": "PixelCyber Network Technology Co., Ltd.",
+      "icon_asset": "assets/icons/12/1210562295.png",
+      "latest_version": "1.4.5",
+      "updated_at": "2026-12-15T14:13:06.785403+00:00"
+    },
     {
       "id": "1282297037",
       "name": "Shu File",
